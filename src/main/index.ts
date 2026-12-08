@@ -84,10 +84,16 @@ const createWindow = (): void => {
     if (browserView !== undefined) void browserView.webContents.loadURL(normalizeUrl(url))
   })
   ipcMain.on(IPC_CHANNELS.goBack, () => {
-    if (browserView?.webContents.navigationHistory.canGoBack()) browserView.webContents.goBack()
+    if (browserView?.webContents.navigationHistory.canGoBack()) {
+      browserView.webContents.navigationHistory.goBack()
+      queueMicrotask(sendNavigationState)
+    }
   })
   ipcMain.on(IPC_CHANNELS.goForward, () => {
-    if (browserView?.webContents.navigationHistory.canGoForward()) browserView.webContents.goForward()
+    if (browserView?.webContents.navigationHistory.canGoForward()) {
+      browserView.webContents.navigationHistory.goForward()
+      queueMicrotask(sendNavigationState)
+    }
   })
 }
 

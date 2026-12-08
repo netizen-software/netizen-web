@@ -30,31 +30,43 @@ body,
 }
 
 .icon-button {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   display: grid;
   place-items: center;
-  border: 0;
-  border-radius: 50%;
-  color: #e8eaed;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #b8c0b8;
   background: transparent;
-  font-size: 20px;
-  line-height: 1;
   cursor: pointer;
 }
 
 .icon-button:hover:not(:disabled) {
-  background: #303134;
+  color: #e7efe4;
+  background: #252a27;
+  border-color: #364038;
 }
 
 .icon-button:active:not(:disabled) {
-  background: #3c4043;
+  background: #303632;
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid #b8d45c;
+  outline-offset: 2px;
 }
 
 .icon-button:disabled {
-  color: #777a7e;
+  color: #626862;
   cursor: default;
+}
+
+.icon-button svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
 }
 
 .address-form {
@@ -66,7 +78,7 @@ body,
   width: 100%;
   height: 36px;
   border: 1px solid #45474a;
-  border-radius: 18px;
+  border-radius: 8px;
   outline: none;
   padding: 0 14px;
   color: #e8eaed;

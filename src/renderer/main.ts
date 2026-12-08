@@ -1,3 +1,4 @@
+import { createIcons, icons } from 'lucide'
 import './renderer.css'
 
 const addressForm = document.querySelector<HTMLFormElement>('#address-form')
@@ -22,3 +23,5 @@ window.netizenWeb.onNavigationState((state) => {
   backButton.disabled = !state.canGoBack
   forwardButton.disabled = !state.canGoForward
 })
+
+createIcons({ icons })
