@@ -1,7 +1,5 @@
 # Netizen Web
 
-## Short summary
-
 Netizen Web is a minimal web browser for Linux built with TypeScript and Electron.
 
 ## Features
