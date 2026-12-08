@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netizen Web</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <button id="back-button" class="icon-button" type="button" aria-label="Go back" title="Back" disabled>
+          &larr;
+        </button>
+        <button id="forward-button" class="icon-button" type="button" aria-label="Go forward" title="Forward" disabled>
+          &rarr;
+        </button>
+        <form id="address-form" class="address-form">
+          <input
+            id="address-input"
+            class="address-input"
+            type="text"
+            aria-label="Address"
+            autocomplete="off"
+            spellcheck="false"
+            value="https://www.google.com"
+          />
+        </form>
+      </header>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

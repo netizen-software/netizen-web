@@ -1,0 +1,12 @@
+appId: org.netizensoftware.netizenweb
+productName: Netizen-Web
+directories:
+  output: build
+files:
+  - out/**
+linux:
+  target:
+    - AppImage
+  category: Network
+  syncDesktopName: true
+  artifactName: ${productName}-${version}.${ext}
