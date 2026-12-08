@@ -10,7 +10,7 @@ const TOOLBAR_HEIGHT = 52
 
 const normalizeUrl = (value: string): string => {
   const trimmed = value.trim()
-  if (trimmed === '') return 'https://www.google.com'
+  if (trimmed === '') return 'https://start.duckduckgo.com/'
 
   try {
     return new URL(trimmed).toString()
