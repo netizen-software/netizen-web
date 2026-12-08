@@ -13,6 +13,7 @@ const api: NetizenWebApi = {
   navigate: (url) => ipcRenderer.send(IPC_CHANNELS.navigate, url),
   goBack: () => ipcRenderer.send(IPC_CHANNELS.goBack),
   goForward: () => ipcRenderer.send(IPC_CHANNELS.goForward),
+  clearData: () => ipcRenderer.invoke(IPC_CHANNELS.clearData) as Promise<void>,
   onNavigationState: (callback) => subscribe(IPC_CHANNELS.navigationState, callback),
 }
 

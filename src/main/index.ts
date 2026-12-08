@@ -128,6 +128,17 @@ const createWindow = (): void => {
 }
 
 app.whenReady().then(() => {
+  ipcMain.handle(IPC_CHANNELS.clearData, async () => {
+    if (browserView === undefined) return
+
+    await browserView.webContents.session.clearData({
+      dataTypes: ['cache', 'cookies', 'indexedDB', 'localStorage', 'serviceWorkers', 'fileSystems', 'webSQL'],
+    })
+    browserView.webContents.navigationHistory.clear()
+    await browserView.webContents.loadURL(normalizeUrl(''))
+    sendNavigationState()
+  })
+
   nativeTheme.themeSource = 'dark'
   Menu.setApplicationMenu(null)
   createWindow()
