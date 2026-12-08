@@ -1,4 +1,4 @@
-import { app, BrowserView, BrowserWindow, ipcMain, Menu } from 'electron'
+import { app, BrowserView, BrowserWindow, ipcMain, Menu, nativeTheme } from 'electron'
 import { join } from 'node:path'
 import { IPC_CHANNELS } from '../shared/ipc-contract'
 import type { NavigationState } from '../shared/ipc-contract'
@@ -7,6 +7,33 @@ let mainWindow: BrowserWindow | undefined
 let browserView: BrowserView | undefined
 
 const TOOLBAR_HEIGHT = 52
+
+const DARK_SCROLLBAR_CSS = `
+  :root {
+    color-scheme: dark;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: #202124;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 36px;
+    background: #5f6368;
+    border: 3px solid #202124;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #85878b;
+  }
+`
 
 const normalizeUrl = (value: string): string => {
   const trimmed = value.trim()
@@ -79,6 +106,9 @@ const createWindow = (): void => {
   browserView.webContents.on('did-navigate', sendNavigationState)
   browserView.webContents.on('did-navigate-in-page', sendNavigationState)
   browserView.webContents.on('did-stop-loading', sendNavigationState)
+  browserView.webContents.on('did-finish-load', () => {
+    void browserView?.webContents.insertCSS(DARK_SCROLLBAR_CSS)
+  })
 
   ipcMain.on(IPC_CHANNELS.navigate, (_event, url: string) => {
     if (browserView !== undefined) void browserView.webContents.loadURL(normalizeUrl(url))
@@ -98,6 +128,7 @@ const createWindow = (): void => {
 }
 
 app.whenReady().then(() => {
+  nativeTheme.themeSource = 'dark'
   Menu.setApplicationMenu(null)
   createWindow()
 
